@@ -1,0 +1,2449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ferma Agents – Sales Presentation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0a0a0f;
+      --bg-card: #12121a;
+      --bg-elevated: #1a1a24;
+      --accent: #4f46e5;
+      --accent-light: #7c3aed;
+      --accent-dim: rgba(79, 70, 229, 0.15);
+      --accent-glow: rgba(79, 70, 229, 0.4);
+      --gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-light: rgba(255, 255, 255, 0.12);
+      --success: #10b981;
+      --danger: #ef4444;
+      --info: #3b82f6;
+      --teal: #14b8a6;
+      --coral: #f97316;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.03;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      z-index: 1000;
+    }
+
+    .presentation {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      padding: 44px 60px;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px);
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      background: var(--bg-deep);
+      overflow: hidden;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      background: var(--accent);
+      z-index: 200;
+      transition: width 0.4s ease;
+    }
+
+    .nav-container {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      z-index: 100;
+    }
+
+    .nav-arrows {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      font-size: 16px;
+    }
+
+    .nav-btn:hover {
+      background: var(--accent);
+      color: var(--bg-deep);
+      border-color: var(--accent);
+    }
+
+    .slide-indicator {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+    }
+
+    .slide-indicator span {
+      color: var(--text-primary);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h1, h2 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    h1 { font-size: 52px; margin-bottom: 28px; }
+    h2 { font-size: 48px; margin-bottom: 16px; }
+    h3 { font-size: 22px; font-weight: 600; margin-bottom: 12px; }
+
+    .subtitle {
+      font-size: 17px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      max-width: 600px;
+      margin-top: 10px;
+    }
+
+    em {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    /* ===== SLIDE 1: Title ===== */
+    .title-slide {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 60px;
+      align-items: center;
+      padding: 50px 70px;
+    }
+
+    .title-content { z-index: 2; }
+
+    .logo-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 40px;
+      padding: 10px 16px 10px 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .logo-icon {
+      width: 28px;
+      height: 28px;
+      background: var(--gradient);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-icon svg { width: 16px; height: 16px; }
+    .logo-text { font-weight: 700; font-size: 16px; letter-spacing: 0.5px; }
+
+    .title-visual {
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orbit-container {
+      position: relative;
+      width: 400px;
+      height: 400px;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      animation: spin 30s linear infinite;
+    }
+
+    .orbit-ring:nth-child(1) { width: 100%; height: 100%; top: 0; left: 0; }
+    .orbit-ring:nth-child(2) { width: 70%; height: 70%; top: 15%; left: 15%; animation-direction: reverse; animation-duration: 20s; }
+    .orbit-ring:nth-child(3) { width: 40%; height: 40%; top: 30%; left: 30%; animation-duration: 15s; }
+
+    .orbit-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80px;
+      height: 80px;
+      background: var(--gradient);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 60px var(--accent-glow);
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* ===== SLIDE 2: Problem/Solution ===== */
+    .problem-slide {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .problem-content {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .problem-text h2 {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+
+    .problem-description {
+      font-size: 17px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .bars-container {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .bar-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bar-label {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+    }
+
+    .bar-label.highlight {
+      color: var(--accent);
+    }
+
+    .horizontal-bar {
+      display: flex;
+      height: 72px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .bar-segment {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .bar-segment.grunt {
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+    }
+
+    .bar-segment.thinking {
+      background: var(--gradient);
+    }
+
+    /* ===== SLIDE 3: What Makes Us Different ===== */
+    .diff-slide {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .diff-content {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .diff-text h2 {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+
+    .diff-description {
+      font-size: 17px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .diff-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .diff-bar {
+      display: flex;
+      align-items: stretch;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s ease;
+    }
+
+    .diff-bar:hover {
+      border-color: var(--accent);
+    }
+
+    .diff-bar-num {
+      width: 72px;
+      background: var(--accent-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+
+    .diff-bar-main {
+      flex: 1;
+      background: var(--bg-card);
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .diff-bar-title {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text-primary);
+    }
+
+    .diff-bar-subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* ===== SLIDE 4: Demo - The Stream (FULL WHITE THEME) ===== */
+    .demo-slide {
+      padding: 40px 48px;
+    }
+
+    .demo-slide-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 40px;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .demo-slide-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-right: 0;
+    }
+
+    .demo-title {
+      margin-bottom: 16px;
+    }
+
+    .demo-intro {
+      font-size: 17px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+    .demo-components {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .demo-comp {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .demo-comp-name {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text-primary);
+    }
+
+    .demo-comp-desc {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .demo-slide-info h3 {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+
+    .demo-slide-info p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 32px;
+    }
+
+    .demo-slide-features {
+      list-style: none;
+    }
+
+    .demo-slide-features li {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 20px 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .demo-slide-features li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .demo-slide-features li:first-child {
+      padding-top: 0;
+    }
+
+    .demo-slide-features .feat-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .demo-slide-features .feat-text {
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+
+    .product-mockup-full {
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+      border: 1px solid #e4e4e7;
+      min-height: 0;
+      max-height: 100%;
+    }
+
+    /* Top Header Bar - LIGHT */
+    .app-header {
+      display: flex;
+      align-items: center;
+      padding: 10px 14px;
+      background: #ffffff;
+      border-bottom: 1px solid #e4e4e7;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .app-logo {
+      font-size: 16px;
+      font-weight: 300;
+      color: #18181b;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: -0.5px;
+      font-style: italic;
+    }
+
+    .app-title {
+      font-weight: 600;
+      font-size: 13px;
+      color: #18181b;
+    }
+
+    .app-header-right {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .app-refresh {
+      font-size: 11px;
+      color: #a1a1aa;
+    }
+
+    .app-btn {
+      padding: 5px 12px;
+      background: #ffffff;
+      border: 1px solid #e4e4e7;
+      border-radius: 5px;
+      color: #52525b;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .app-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Main Body with 3 columns */
+    .app-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 180px 1fr 220px;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* Icon sidebar - LIGHT */
+    .app-icon-sidebar {
+      background: #f4f4f5;
+      border-right: 1px solid #e4e4e7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 0;
+      gap: 6px;
+      overflow: hidden;
+    }
+
+    .app-icon {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      opacity: 0.5;
+      color: #52525b;
+    }
+
+    .app-icon.active {
+      opacity: 1;
+      background: rgba(79, 70, 229, 0.1);
+      color: var(--accent);
+    }
+
+    /* Prism Sidebar - LIGHT */
+    .prism-panel {
+      background: #ffffff;
+      border-right: 1px solid #e4e4e7;
+      padding: 14px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      min-width: 0;
+    }
+
+    .prism-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 2px;
+    }
+
+    .prism-label {
+      color: #4f46e5;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .prism-sub {
+      font-size: 10px;
+      color: #71717a;
+      margin-bottom: 14px;
+    }
+
+    .prism-add-btn {
+      width: 20px;
+      height: 20px;
+      background: #ffffff;
+      border: 1px solid #e4e4e7;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #a1a1aa;
+    }
+
+    .prism-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+    }
+
+    .prism-item {
+      display: flex;
+      gap: 10px;
+      font-size: 11px;
+      color: #52525b;
+      line-height: 1.45;
+      position: relative;
+      padding-bottom: 14px;
+    }
+
+    .prism-item > div:last-child {
+      overflow: hidden;
+      word-wrap: break-word;
+    }
+
+    .prism-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .prism-item::before {
+      content: '';
+      position: absolute;
+      left: 9px;
+      top: 22px;
+      width: 2px;
+      height: calc(100% - 6px);
+      background: #e4e4e7;
+    }
+
+    .prism-item:last-child::before {
+      display: none;
+    }
+
+    .prism-item.done::before {
+      background: #10b981;
+    }
+
+    .prism-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+      border: 2px solid #e4e4e7;
+      background: #ffffff;
+    }
+
+    .prism-item.done .prism-check {
+      background: #10b981;
+      border-color: #10b981;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .prism-item.active .prism-check {
+      background: #ffffff;
+      border-color: #10b981;
+      color: #10b981;
+    }
+
+    .prism-item.active .prism-check svg {
+      animation: spin-slow 2s linear infinite;
+    }
+
+    .prism-item.pending .prism-check {
+      background: #ffffff;
+      border-color: #e4e4e7;
+      color: #a1a1aa;
+    }
+
+    .prism-item.pending .prism-check::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: #d4d4d8;
+      border-radius: 50%;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Stream Main - LIGHT THEME */
+    .stream-panel {
+      background: #ffffff;
+      padding: 14px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .stream-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .stream-title-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stream-title {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 1.2;
+    }
+
+    .stream-count {
+      font-size: 11px;
+      color: #a1a1aa;
+      margin-top: 1px;
+    }
+
+    .stream-search {
+      margin-left: auto;
+      width: 120px;
+      background: #ffffff;
+      border-radius: 5px;
+      padding: 6px 10px;
+      font-size: 11px;
+      color: #a1a1aa;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid #e4e4e7;
+    }
+
+    .stream-expand {
+      padding: 6px 12px;
+      background: transparent;
+      border: 1px solid #e4e4e7;
+      border-radius: 5px;
+      color: #52525b;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Drug Cards - Light Theme */
+    .drug-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+    }
+
+    .drug-item {
+      background: #ffffff;
+      border: 1px solid #e4e4e7;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .drug-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      cursor: pointer;
+    }
+
+    .drug-item-name {
+      font-weight: 600;
+      font-size: 13px;
+      color: #18181b;
+    }
+
+    .drug-item-toggle {
+      color: #a1a1aa;
+      font-size: 10px;
+    }
+
+    .drug-item-body {
+      padding: 0 14px 14px;
+      border-top: 1px solid #e4e4e7;
+    }
+
+    .drug-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid #e4e4e7;
+    }
+
+    .drug-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .drug-meta-label {
+      font-size: 9px;
+      color: #a1a1aa;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .drug-meta-value {
+      font-size: 11px;
+      color: #18181b;
+      font-weight: 500;
+    }
+
+    .drug-section {
+      padding-top: 12px;
+      border-bottom: 1px solid #e4e4e7;
+      padding-bottom: 12px;
+    }
+
+    .drug-section:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .drug-section-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #18181b;
+      margin-bottom: 6px;
+    }
+
+    .drug-section-text {
+      font-size: 11px;
+      color: #52525b;
+      line-height: 1.55;
+      overflow: hidden;
+    }
+
+    .drug-section-text a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .drug-section-text strong {
+      color: #18181b;
+      font-weight: 600;
+    }
+
+    .drug-item.collapsed .drug-item-body {
+      display: none;
+    }
+
+    /* Calendar Stream Styles */
+    .calendar-stream {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow-y: auto;
+      min-height: 0;
+    }
+
+    .calendar-month {
+      font-size: 11px;
+      font-weight: 600;
+      color: #18181b;
+      padding: 8px 0 4px;
+      border-bottom: 1px solid #e4e4e7;
+      margin-bottom: 6px;
+    }
+
+    .calendar-event {
+      display: flex;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #ffffff;
+      border: 1px solid #e4e4e7;
+      border-radius: 6px;
+      align-items: flex-start;
+    }
+
+    .calendar-date {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 36px;
+      padding: 4px 0;
+    }
+
+    .calendar-day {
+      font-size: 16px;
+      font-weight: 700;
+      color: #18181b;
+      line-height: 1;
+    }
+
+    .calendar-month-abbr {
+      font-size: 9px;
+      font-weight: 600;
+      color: #a1a1aa;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .calendar-details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .calendar-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #18181b;
+      margin-bottom: 3px;
+    }
+
+    .calendar-subtitle {
+      font-size: 11px;
+      color: #52525b;
+      line-height: 1.4;
+    }
+
+    .calendar-meta {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .calendar-tag {
+      font-size: 9px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 3px;
+      text-transform: uppercase;
+    }
+
+    .calendar-tag.regulatory {
+      background: rgba(239, 68, 68, 0.1);
+      color: #ef4444;
+    }
+
+    .calendar-tag.data {
+      background: rgba(59, 130, 246, 0.1);
+      color: #3b82f6;
+    }
+
+    .calendar-tag.conference {
+      background: rgba(16, 185, 129, 0.1);
+      color: #10b981;
+    }
+
+    .calendar-tag.commercial {
+      background: rgba(168, 85, 247, 0.1);
+      color: #a855f7;
+    }
+
+    /* Chat Sidebar - LIGHT */
+    .chat-panel {
+      background: #ffffff;
+      border-left: 1px solid #e4e4e7;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .chat-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 2px;
+    }
+
+    .chat-label {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .chat-sub {
+      font-size: 11px;
+      color: #a1a1aa;
+      margin-bottom: 14px;
+    }
+
+    .chat-actions {
+      display: flex;
+      gap: 3px;
+    }
+
+    .chat-action-btn {
+      width: 20px;
+      height: 20px;
+      background: #ffffff;
+      border: 1px solid #e4e4e7;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #a1a1aa;
+    }
+
+    .chat-msgs {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+      min-height: 0;
+    }
+
+    .chat-msg {
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      line-height: 1.4;
+      word-wrap: break-word;
+    }
+
+    .chat-msg.user {
+      background: var(--accent);
+      color: #fff;
+      align-self: flex-end;
+      max-width: 95%;
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-msg.assistant {
+      background: #ffffff;
+      border: 1px solid #e4e4e7;
+      color: #52525b;
+      max-width: 95%;
+      border-bottom-left-radius: 4px;
+    }
+
+    .chat-input-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: #ffffff;
+      border: 1px solid #e4e4e7;
+      border-radius: 6px;
+      font-size: 11px;
+      color: #a1a1aa;
+      flex-shrink: 0;
+    }
+
+    /* Demo layout for other slides */
+    .demo-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 50px;
+      flex: 1;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .demo-info h3 { font-size: 24px; margin-bottom: 20px; }
+    .demo-info p { font-size: 16px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 24px; }
+
+    .demo-features { list-style: none; }
+
+    .demo-features li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      font-size: 15px;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .demo-features li:last-child { border-bottom: none; }
+
+    .demo-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+
+    .product-mockup {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .mockup-chrome {
+      display: flex;
+      align-items: center;
+      padding: 12px 16px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+    }
+
+    .chrome-dots { display: flex; gap: 6px; }
+
+    .chrome-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .chrome-dot:nth-child(1) { background: #ef4444; }
+    .chrome-dot:nth-child(2) { background: #eab308; }
+    .chrome-dot:nth-child(3) { background: #22c55e; }
+
+    .chrome-url {
+      flex: 1;
+      margin-left: 12px;
+      padding: 6px 12px;
+      background: var(--bg-deep);
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .mockup-body { display: flex; min-height: 320px; }
+
+    .mockup-sidebar {
+      width: 200px;
+      background: var(--bg-elevated);
+      border-right: 1px solid var(--border);
+      padding: 16px;
+    }
+
+    .sidebar-section { margin-bottom: 20px; }
+    .sidebar-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 10px; }
+
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .sidebar-item.active { background: var(--accent-dim); color: var(--accent); }
+
+    .sidebar-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); }
+    .sidebar-item.active .sidebar-dot { background: var(--accent); }
+
+    .mockup-main { flex: 1; padding: 20px; }
+
+    .mockup-header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .mockup-title { font-size: 18px; font-weight: 600; }
+    .mockup-badge { padding: 4px 10px; background: rgba(16, 185, 129, 0.15); color: var(--success); border-radius: 20px; font-size: 11px; font-weight: 600; }
+
+    .mockup-tabs { display: flex; gap: 4px; margin-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .mockup-tab { padding: 10px 16px; font-size: 13px; color: var(--text-muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+    .mockup-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    .mockup-content-area { background: var(--bg-deep); border-radius: 10px; padding: 16px; min-height: 160px; }
+
+    /* Slide 5: Agents Grid */
+    .agents-slide {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .agents-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 80px;
+      align-items: center;
+      max-width: 1000px;
+    }
+
+    .agents-left h2 {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+
+    .agents-subtitle {
+      font-size: 17px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .agents-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .agent-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      transition: border-color 0.2s ease;
+    }
+
+    .agent-card:hover {
+      border-color: var(--accent);
+    }
+
+    .agent-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--accent-dim);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .agent-text {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .agent-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .agent-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* CTA */
+    .cta-slide {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cta-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: center;
+      max-width: 1000px;
+    }
+
+    .cta-left h2 {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+
+    .cta-subtitle {
+      font-size: 17px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+    .cta-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+    }
+
+    .cta-card-header {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .cta-steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .cta-step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .cta-step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .cta-step-content {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-top: 3px;
+    }
+
+    .cta-step-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .cta-step-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .cta-button-simple {
+      padding: 14px 28px;
+      background: var(--accent);
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s ease;
+    }
+
+    .cta-button-simple:hover { 
+      background: var(--accent-light);
+    }
+
+    /* Animations */
+    .slide.active .eyebrow,
+    .slide.active h1,
+    .slide.active h2,
+    .slide.active .subtitle {
+      animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+    }
+
+    .slide.active h1, .slide.active h2 { animation-delay: 0.1s; }
+    .slide.active .subtitle { animation-delay: 0.2s; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  
+  <div class="presentation">
+    
+    <!-- SLIDE 1: Title -->
+    <div class="slide title-slide active" data-slide="1">
+      <div class="title-content">
+        <div class="logo-mark">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <span class="logo-text">FERMA AGENTS</span>
+        </div>
+        <h1>Automate CI Workflows<br>to Detect <em>Early Signals</em></h1>
+        <p class="subtitle">Ferma Agents transforms manual tracking into continuous surveillance. It executes your research protocols 24/7, processing live data directly into stakeholder-ready reports.</p>
+      </div>
+      <div class="title-visual">
+        <div class="orbit-container">
+          <div class="orbit-ring"></div>
+          <div class="orbit-ring"></div>
+          <div class="orbit-ring"></div>
+          <div class="orbit-center">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0a0a0f" stroke-width="2">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: Problem → Solution -->
+    <div class="slide problem-slide" data-slide="2">
+      <div class="problem-content">
+        <div class="problem-text">
+          <p class="eyebrow">The Challenge</p>
+          <h2>Reclaim Your Time for<br><em>Critical Thinking</em></h2>
+          <p class="problem-description">CI teams spend 80% of their time on grunt work like tracking pipelines, reviewing investor reports, and building slides. Legacy tools such as Cortellis and Evaluate Pharma are stale data dumps that leave you bridging the gaps. Ferma automates the entire workflow, from catching the early signal to creating the final deliverable.</p>
+        </div>
+        
+        <div class="bars-container">
+          <div class="bar-group">
+            <p class="bar-label">Traditional CI Team</p>
+            <div class="horizontal-bar">
+              <div class="bar-segment grunt" style="width: 80%;">80% Grunt Work</div>
+              <div class="bar-segment thinking" style="width: 20%;">20%</div>
+            </div>
+          </div>
+          <div class="bar-group">
+            <p class="bar-label highlight">With Ferma Agents</p>
+            <div class="horizontal-bar">
+              <div class="bar-segment grunt" style="width: 20%;">20%</div>
+              <div class="bar-segment thinking" style="width: 80%;">80% Critical Thinking</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: What Makes Us Different -->
+    <div class="slide diff-slide" data-slide="3">
+      <div class="diff-content">
+        <div class="diff-text">
+          <p class="eyebrow">Our Approach</p>
+          <h2>What Makes Us <em>Different</em></h2>
+          <p class="diff-description">We cover sources others miss, follow your research methodology, and take it all the way to a finished deliverable.</p>
+        </div>
+        
+        <div class="diff-bars">
+          <div class="diff-bar">
+            <div class="diff-bar-num">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <circle cx="12" cy="12" r="9"/>
+                <circle cx="12" cy="12" r="5"/>
+                <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+              </svg>
+            </div>
+            <div class="diff-bar-main">
+              <div class="diff-bar-title">Unrivaled Data Depth</div>
+              <div class="diff-bar-subtitle">100+ conferences (orals & posters), China surveillance, real-time signals</div>
+            </div>
+          </div>
+          <div class="diff-bar">
+            <div class="diff-bar-num">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </div>
+            <div class="diff-bar-main">
+              <div class="diff-bar-title">Transparent Workflow</div>
+              <div class="diff-bar-subtitle">You define research methodology, Ferma executes — no black box</div>
+            </div>
+          </div>
+          <div class="diff-bar">
+            <div class="diff-bar-num">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+                <line x1="9" y1="11" x2="15" y2="11"/>
+              </svg>
+            </div>
+            <div class="diff-bar-main">
+              <div class="diff-bar-title">Analyst-Grade Reports</div>
+              <div class="diff-bar-subtitle">Landscape decks, pipeline trackers, catalyst timelines — ready to present</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: Demo - The Agent (WHITE THEME) -->
+    <div class="slide demo-slide" data-slide="4">
+      <div class="demo-slide-layout">
+        <div class="demo-slide-info">
+          <h2 class="demo-title">Landscape Monitoring<br><em>Agent</em></h2>
+          <p class="demo-intro">Manual tracking becomes continuous surveillance.</p>
+          <div class="demo-components">
+            <div class="demo-comp">
+              <span class="demo-comp-name">Plan</span>
+              <span class="demo-comp-desc">Your methodology</span>
+            </div>
+            <div class="demo-comp">
+              <span class="demo-comp-name">Stream</span>
+              <span class="demo-comp-desc">Real-time signals</span>
+            </div>
+            <div class="demo-comp">
+              <span class="demo-comp-name">Report</span>
+              <span class="demo-comp-desc">Finished deliverable</span>
+            </div>
+            <div class="demo-comp">
+              <span class="demo-comp-name">Chat</span>
+              <span class="demo-comp-desc">Ask your data</span>
+            </div>
+          </div>
+        </div>
+        <div class="product-mockup-full">
+        <!-- Header -->
+        <div class="app-header">
+          <div class="app-logo">F</div>
+          <span class="app-title">EGFR-mutated NSCLC Ph3 Landscape</span>
+          <div class="app-header-right">
+            <span class="app-refresh">Last refreshed: Just now</span>
+            <button class="app-btn">Refresh</button>
+            <button class="app-btn primary">Share</button>
+          </div>
+        </div>
+        
+        <!-- Body -->
+        <div class="app-body">
+          <!-- Plan Panel -->
+          <div class="prism-panel">
+            <div class="prism-head">
+              <div class="prism-label">Plan</div>
+              <div class="prism-add-btn">+</div>
+            </div>
+            <div class="prism-sub">→ Builds Stream</div>
+            
+            <div class="prism-list">
+              <div class="prism-item done">
+                <div class="prism-check">✓</div>
+                <div>Add all drugs for EGFR-mutated NSCLC patients in phase 3 or approved status</div>
+              </div>
+              <div class="prism-item done">
+                <div class="prism-check">✓</div>
+                <div>Add key insights from recent earnings calls, SEC filings, and press releases</div>
+              </div>
+              <div class="prism-item done">
+                <div class="prism-check">✓</div>
+                <div>Add upcoming catalyst events from company pipelines, conference readouts, and regulatory calendars</div>
+              </div>
+              <div class="prism-item done">
+                <div class="prism-check">✓</div>
+                <div>Export landscape report</div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Stream Panel - WHITE -->
+          <div class="stream-panel">
+            <div class="stream-top">
+              <div class="stream-title-wrap">
+                <div class="stream-title">Live Stream</div>
+                <div class="stream-count">18 Drugs</div>
+              </div>
+              <div class="stream-search">
+                <span>🔍</span>
+                <span>Search...</span>
+              </div>
+              <button class="stream-expand">Expand</button>
+            </div>
+            
+            <div class="drug-cards">
+              <!-- Tagrisso - Expanded -->
+              <div class="drug-item">
+                <div class="drug-item-head">
+                  <span class="drug-item-name">Tagrisso (osimertinib)</span>
+                  <span class="drug-item-toggle">▲</span>
+                </div>
+                <div class="drug-item-body">
+                  <div class="drug-meta-grid">
+                    <div class="drug-meta-item">
+                      <span class="drug-meta-value">Approved</span>
+                    </div>
+                    <div class="drug-meta-item">
+                      <span class="drug-meta-value">EGFR T790M</span>
+                    </div>
+                    <div class="drug-meta-item">
+                      <span class="drug-meta-value">Kinase Inhibitor</span>
+                    </div>
+                    <div class="drug-meta-item">
+                      <span class="drug-meta-value">EGFR-m NSCLC (1L, adj)</span>
+                    </div>
+                    <div class="drug-meta-item">
+                      <span class="drug-meta-value">Non-Small Cell Lung Cancer</span>
+                    </div>
+                    <div class="drug-meta-item">
+                      <span class="drug-meta-value">Oncology</span>
+                    </div>
+                    <div class="drug-meta-item">
+                      <span class="drug-meta-value">AstraZeneca</span>
+                    </div>
+                    <div class="drug-meta-item">
+                      <span class="drug-meta-value">Last updated: Oct 10, 2025</span>
+                    </div>
+                    <div class="drug-meta-item">
+                      <span class="drug-meta-value">FDA.gov</span>
+                    </div>
+                  </div>
+                  
+                  <div class="drug-section">
+                    <div class="drug-section-title">Recent Updates</div>
+                    <p class="drug-section-text">Q3 2025 revenue of $1.2B (+15% YoY) driven by strong 1L adoption in EGFR-mutated NSCLC, with management noting continued market share gains in key geographies. <a href="#">(AstraZeneca Q3 2025 Earnings Call)</a> FLAURA2 trial readout at ESMO 2025 showed 4.2-month PFS improvement (HR 0.70) with Tagrisso + chemotherapy vs Tagrisso monotherapy in 1L EGFR-mutated NSCLC, supporting potential label expansion. <a href="#">(ESMO 2025 Abstract LBA-1)</a></p>
+                  </div>
+                  
+                  <div class="drug-section">
+                    <div class="drug-section-title">Upcoming Catalysts</div>
+                    <p class="drug-section-text"><strong>Q1 2026:</strong> FDA decision on FLAURA2 sNDA for 1L combination therapy, with PDUFA date of March 15, 2026. <a href="#">(FDA.gov)</a><br><strong>Jun 2026:</strong> Presentation of FLAURA2 OS data at ASCO 2026 expected to provide additional validation for combination approach in 1L setting. <a href="#">(ClinicalTrials.gov NCT04035486)</a></p>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Rybrevant -->
+              <div class="drug-item collapsed">
+                <div class="drug-item-head">
+                  <span class="drug-item-name">Rybrevant (amivantamab)</span>
+                  <span class="drug-item-toggle">▼</span>
+                </div>
+                <div class="drug-item-body"></div>
+              </div>
+              
+              <!-- Lumakras -->
+              <div class="drug-item collapsed">
+                <div class="drug-item-head">
+                  <span class="drug-item-name">Lumakras (sotorasib)</span>
+                  <span class="drug-item-toggle">▼</span>
+                </div>
+                <div class="drug-item-body"></div>
+              </div>
+              
+              <!-- Lazcluze -->
+              <div class="drug-item collapsed">
+                <div class="drug-item-head">
+                  <span class="drug-item-name">Lazcluze (lazertinib)</span>
+                  <span class="drug-item-toggle">▼</span>
+                </div>
+                <div class="drug-item-body"></div>
+              </div>
+              
+              <!-- Exkivity -->
+              <div class="drug-item collapsed">
+                <div class="drug-item-head">
+                  <span class="drug-item-name">Exkivity (mobocertinib)</span>
+                  <span class="drug-item-toggle">▼</span>
+                </div>
+                <div class="drug-item-body"></div>
+              </div>
+              
+              <!-- Sunvozertinib -->
+              <div class="drug-item collapsed">
+                <div class="drug-item-head">
+                  <span class="drug-item-name">Sunvozertinib (DZD9008)</span>
+                  <span class="drug-item-toggle">▼</span>
+                </div>
+                <div class="drug-item-body"></div>
+              </div>
+              
+              <!-- Furmonertinib -->
+              <div class="drug-item collapsed">
+                <div class="drug-item-head">
+                  <span class="drug-item-name">Furmonertinib (AST2818)</span>
+                  <span class="drug-item-toggle">▼</span>
+                </div>
+                <div class="drug-item-body"></div>
+              </div>
+              
+              <!-- Aumolertinib -->
+              <div class="drug-item collapsed">
+                <div class="drug-item-head">
+                  <span class="drug-item-name">Aumolertinib (HS-10296)</span>
+                  <span class="drug-item-toggle">▼</span>
+                </div>
+                <div class="drug-item-body"></div>
+              </div>
+              
+              <!-- BLU-945 -->
+              <div class="drug-item collapsed">
+                <div class="drug-item-head">
+                  <span class="drug-item-name">BLU-945</span>
+                  <span class="drug-item-toggle">▼</span>
+                </div>
+                <div class="drug-item-body"></div>
+              </div>
+              
+              <!-- BBT-176 -->
+              <div class="drug-item collapsed">
+                <div class="drug-item-head">
+                  <span class="drug-item-name">BBT-176</span>
+                  <span class="drug-item-toggle">▼</span>
+                </div>
+                <div class="drug-item-body"></div>
+              </div>
+              
+              <!-- CLN-081 -->
+              <div class="drug-item collapsed">
+                <div class="drug-item-head">
+                  <span class="drug-item-name">CLN-081 (TAS6417)</span>
+                  <span class="drug-item-toggle">▼</span>
+                </div>
+                <div class="drug-item-body"></div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Chat Panel -->
+          <div class="chat-panel">
+            <div class="chat-head">
+              <div class="chat-label">Chat</div>
+              <div class="chat-actions">
+                <div class="chat-action-btn">+</div>
+                <div class="chat-action-btn">×</div>
+              </div>
+            </div>
+            <div class="chat-sub">← Synthesizes Stream · 18 Drugs</div>
+            
+            <div class="chat-msgs">
+              <div class="chat-msg user">Which drugs target C797S resistance?</div>
+              <div class="chat-msg assistant">Three drugs in the landscape target C797S resistance mutations: BLU-945 (Blueprint, Phase 2), BBT-176 (Bridge Biotherapeutics, Phase 1/2), and sunvozertinib which shows activity against C797S in combo with osimertinib.</div>
+              <div class="chat-msg user">What are the nearest catalysts?</div>
+              <div class="chat-msg assistant">Key upcoming catalysts: (1) Tagrisso FLAURA2 PDUFA Mar 2026, (2) Rybrevant MARIPOSA OS data ASCO 2026, (3) Sunvozertinib Ph3 readout Q2 2026...</div>
+            </div>
+            
+            <div class="chat-input-box">Chat about this stream...</div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 5: Demo - Strategy Agent (WHITE THEME) -->
+    <div class="slide demo-slide" data-slide="5">
+      <div class="demo-slide-layout">
+        <div class="demo-slide-info">
+          <h2 class="demo-title">Competitor Strategy<br><em>Agent</em></h2>
+        </div>
+        <div class="product-mockup-full">
+        <!-- Header -->
+        <div class="app-header">
+          <div class="app-logo">F</div>
+          <span class="app-title">EGFR Oncology Competitor Strategy</span>
+          <div class="app-header-right">
+            <span class="app-refresh">Last refreshed: Just now</span>
+            <button class="app-btn">Refresh</button>
+            <button class="app-btn primary">Share</button>
+          </div>
+        </div>
+        
+        <!-- Body -->
+        <div class="app-body">
+          <!-- Plan Panel -->
+          <div class="prism-panel">
+            <div class="prism-head">
+              <div class="prism-label">Plan</div>
+              <div class="prism-add-btn">+</div>
+            </div>
+            <div class="prism-sub">→ Builds Stream</div>
+            
+            <div class="prism-list">
+              <div class="prism-item done">
+                <div class="prism-check">✓</div>
+                <div>Add all firms with EGFR assets in Phase 2+ or approved status</div>
+              </div>
+              <div class="prism-item done">
+                <div class="prism-check">✓</div>
+                <div>Track quarterly earnings calls and investor day presentations</div>
+              </div>
+              <div class="prism-item done">
+                <div class="prism-check">✓</div>
+                <div>Monitor SEC filings (10-K, 10-Q, 8-K) and ex-US equivalents</div>
+              </div>
+              <div class="prism-item done">
+                <div class="prism-check">✓</div>
+                <div>Track BD activity: M&A, licensing deals, partnerships</div>
+              </div>
+              <div class="prism-item done">
+                <div class="prism-check">✓</div>
+                <div>Analyze leadership changes and org restructuring signals</div>
+              </div>
+              <div class="prism-item done">
+                <div class="prism-check">✓</div>
+                <div>Generate competitor strategy deck</div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Stream Panel - WHITE -->
+          <div class="stream-panel">
+            <div class="stream-top">
+              <div class="stream-title-wrap">
+                <div class="stream-title">Live Stream</div>
+                <div class="stream-count">12 Firms</div>
+              </div>
+              <div class="stream-search">
+                <span>🔍</span>
+                <span>Search...</span>
+              </div>
+              <button class="stream-expand">Expand</button>
+            </div>
+            
+            <div class="drug-cards">
+              <!-- AstraZeneca - Expanded -->
+              <div class="drug-item">
+                <div class="drug-item-head">
+                  <span class="drug-item-name">AstraZeneca</span>
+                  <span class="drug-item-toggle">▲</span>
+                </div>
+                <div class="drug-item-body">
+                  <div class="drug-meta-grid">
+                    <div class="drug-meta-item">
+                      <span class="drug-meta-value">Cambridge, UK</span>
+                    </div>
+                    <div class="drug-meta-item">
+                      <span class="drug-meta-value">3 EGFR Assets (1 approved)</span>
+                    </div>
+                    <div class="drug-meta-item">
+                      <span class="drug-meta-value">Lead: Tagrisso</span>
+                    </div>
+                    <div class="drug-meta-item">
+                      <span class="drug-meta-value">$220B Market Cap</span>
+                    </div>
+                    <div class="drug-meta-item">
+                      <span class="drug-meta-value">$18.2B Oncology Rev (FY24)</span>
+                    </div>
+                    <div class="drug-meta-item">
+                      <span class="drug-meta-value">Public (AZN)</span>
+                    </div>
+                    <div class="drug-meta-item">
+                      <span class="drug-meta-value">Pascal Soriot, CEO</span>
+                    </div>
+                    <div class="drug-meta-item">
+                      <span class="drug-meta-value">Last updated: Dec 10, 2025</span>
+                    </div>
+                    <div class="drug-meta-item">
+                      <span class="drug-meta-value">Q3 2025 Earnings</span>
+                    </div>
+                  </div>
+                  
+                  <div class="drug-section">
+                    <div class="drug-section-title">Strategic Priorities</div>
+                    <p class="drug-section-text">CEO Pascal Soriot emphasized "doubling down on ADC platform" with 3 new candidates entering Phase 1 in 2026. Oncology R&D budget increased 18% YoY, with lung cancer and hematology identified as priority TAs. Management noted Tagrisso lifecycle extension as critical to maintaining oncology leadership. <a href="#">(Q3 2025 Earnings Call)</a></p>
+                  </div>
+                  
+                  <div class="drug-section">
+                    <div class="drug-section-title">Resource Signals</div>
+                    <p class="drug-section-text"><strong>Manufacturing:</strong> Announced $2B investment in new biologics manufacturing facility in Ireland, signaling long-term commitment to large molecule portfolio. <a href="#">(Press Release)</a><br><strong>Commercial:</strong> China commercial team expansion (+200 headcount) signals continued Asia-Pacific push despite pricing pressures. Japan oncology team restructured under new leadership. <a href="#">(Investor Day 2025)</a></p>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- J&J -->
+              <div class="drug-item collapsed">
+                <div class="drug-item-head">
+                  <span class="drug-item-name">Johnson & Johnson</span>
+                  <span class="drug-item-toggle">▼</span>
+                </div>
+                <div class="drug-item-body"></div>
+              </div>
+              
+              <!-- Amgen -->
+              <div class="drug-item collapsed">
+                <div class="drug-item-head">
+                  <span class="drug-item-name">Amgen</span>
+                  <span class="drug-item-toggle">▼</span>
+                </div>
+                <div class="drug-item-body"></div>
+              </div>
+              
+              <!-- Takeda -->
+              <div class="drug-item collapsed">
+                <div class="drug-item-head">
+                  <span class="drug-item-name">Takeda</span>
+                  <span class="drug-item-toggle">▼</span>
+                </div>
+                <div class="drug-item-body"></div>
+              </div>
+              
+              <!-- Blueprint -->
+              <div class="drug-item collapsed">
+                <div class="drug-item-head">
+                  <span class="drug-item-name">Blueprint Medicines</span>
+                  <span class="drug-item-toggle">▼</span>
+                </div>
+                <div class="drug-item-body"></div>
+              </div>
+              
+              <!-- Dizal -->
+              <div class="drug-item collapsed">
+                <div class="drug-item-head">
+                  <span class="drug-item-name">Dizal Pharma</span>
+                  <span class="drug-item-toggle">▼</span>
+                </div>
+                <div class="drug-item-body"></div>
+              </div>
+              
+              <!-- Hansoh -->
+              <div class="drug-item collapsed">
+                <div class="drug-item-head">
+                  <span class="drug-item-name">Hansoh Pharma</span>
+                  <span class="drug-item-toggle">▼</span>
+                </div>
+                <div class="drug-item-body"></div>
+              </div>
+              
+              <!-- Cullinan -->
+              <div class="drug-item collapsed">
+                <div class="drug-item-head">
+                  <span class="drug-item-name">Cullinan Oncology</span>
+                  <span class="drug-item-toggle">▼</span>
+                </div>
+                <div class="drug-item-body"></div>
+              </div>
+              
+              <!-- Bridge Bio -->
+              <div class="drug-item collapsed">
+                <div class="drug-item-head">
+                  <span class="drug-item-name">Bridge Biotherapeutics</span>
+                  <span class="drug-item-toggle">▼</span>
+                </div>
+                <div class="drug-item-body"></div>
+              </div>
+              
+              <!-- Boehringer -->
+              <div class="drug-item collapsed">
+                <div class="drug-item-head">
+                  <span class="drug-item-name">Boehringer Ingelheim</span>
+                  <span class="drug-item-toggle">▼</span>
+                </div>
+                <div class="drug-item-body"></div>
+              </div>
+              
+              <!-- BeiGene -->
+              <div class="drug-item collapsed">
+                <div class="drug-item-head">
+                  <span class="drug-item-name">BeiGene</span>
+                  <span class="drug-item-toggle">▼</span>
+                </div>
+                <div class="drug-item-body"></div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Chat Panel -->
+          <div class="chat-panel">
+            <div class="chat-head">
+              <div class="chat-label">Chat</div>
+              <div class="chat-actions">
+                <div class="chat-action-btn">+</div>
+                <div class="chat-action-btn">×</div>
+              </div>
+            </div>
+            <div class="chat-sub">← Synthesizes Stream · 12 Firms</div>
+            
+            <div class="chat-msgs">
+              <div class="chat-msg user">Which firms are increasing EGFR investment?</div>
+              <div class="chat-msg assistant">AstraZeneca and J&J are significantly increasing investment. AZ raised oncology R&D 18% YoY with lung cancer as priority. J&J expanded Rybrevant commercial team +150 reps and acquired additional Ex20ins assets.</div>
+              <div class="chat-msg user">Any M&A signals?</div>
+              <div class="chat-msg assistant">Blueprint Medicines mentioned "strategic alternatives" on Q3 call. Dizal and Cullinan both flagged as potential targets given differentiated C797S programs...</div>
+            </div>
+            
+            <div class="chat-input-box">Chat about this stream...</div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 6: Demo - Catalyst Calendar Agent (WHITE THEME) -->
+    <div class="slide demo-slide" data-slide="6">
+      <div class="demo-slide-layout">
+        <div class="demo-slide-info">
+          <h2 class="demo-title">Catalyst Calendar<br><em>Agent</em></h2>
+        </div>
+        <div class="product-mockup-full">
+        <!-- Header -->
+        <div class="app-header">
+          <div class="app-logo">F</div>
+          <span class="app-title">EGFR NSCLC Catalyst Calendar</span>
+          <div class="app-header-right">
+            <span class="app-refresh">Last refreshed: Just now</span>
+            <button class="app-btn">Refresh</button>
+            <button class="app-btn primary">Share</button>
+          </div>
+        </div>
+        
+        <!-- Body -->
+        <div class="app-body">
+          <!-- Plan Panel -->
+          <div class="prism-panel">
+            <div class="prism-head">
+              <div class="prism-label">Plan</div>
+              <div class="prism-add-btn">+</div>
+            </div>
+            <div class="prism-sub">→ Builds Stream</div>
+            
+            <div class="prism-list">
+              <div class="prism-item done">
+                <div class="prism-check">✓</div>
+                <div>Track all EGFR NSCLC drugs in Phase 2+ development</div>
+              </div>
+              <div class="prism-item done">
+                <div class="prism-check">✓</div>
+                <div>Monitor PDUFA dates, EMA decisions, and NMPA approvals</div>
+              </div>
+              <div class="prism-item done">
+                <div class="prism-check">✓</div>
+                <div>Track conference presentations (ASCO, ESMO, WCLC, AACR)</div>
+              </div>
+              <div class="prism-item done">
+                <div class="prism-check">✓</div>
+                <div>Add clinical trial readouts and data milestones</div>
+              </div>
+              <div class="prism-item done">
+                <div class="prism-check">✓</div>
+                <div>Export catalyst calendar</div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Stream Panel - Calendar -->
+          <div class="stream-panel">
+            <div class="stream-top">
+              <div class="stream-title-wrap">
+                <div class="stream-title">Live Stream</div>
+                <div class="stream-count">24 Events</div>
+              </div>
+              <div class="stream-search">
+                <span>🔍</span>
+                <span>Filter...</span>
+              </div>
+              <button class="stream-expand">Expand</button>
+            </div>
+            
+            <div class="calendar-stream">
+              <div class="calendar-month">January 2026</div>
+              
+              <div class="calendar-event">
+                <div class="calendar-date">
+                  <span class="calendar-day">15</span>
+                  <span class="calendar-month-abbr">Jan</span>
+                </div>
+                <div class="calendar-details">
+                  <div class="calendar-title">Tagrisso + Chemo PDUFA</div>
+                  <div class="calendar-subtitle">FDA decision on FLAURA2 sNDA for 1L combination therapy</div>
+                  <div class="calendar-meta">
+                    <span class="calendar-tag regulatory">PDUFA</span>
+                    <span class="calendar-tag">AstraZeneca</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="calendar-event">
+                <div class="calendar-date">
+                  <span class="calendar-day">22</span>
+                  <span class="calendar-month-abbr">Jan</span>
+                </div>
+                <div class="calendar-details">
+                  <div class="calendar-title">Sunvozertinib Ph3 Interim</div>
+                  <div class="calendar-subtitle">WU-KONG6 interim analysis for Ex20ins NSCLC</div>
+                  <div class="calendar-meta">
+                    <span class="calendar-tag data">Data</span>
+                    <span class="calendar-tag">Dizal Pharma</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="calendar-month">February 2026</div>
+              
+              <div class="calendar-event">
+                <div class="calendar-date">
+                  <span class="calendar-day">08</span>
+                  <span class="calendar-month-abbr">Feb</span>
+                </div>
+                <div class="calendar-details">
+                  <div class="calendar-title">Rybrevant EMA Decision</div>
+                  <div class="calendar-subtitle">CHMP opinion on 1L EGFR-mutated NSCLC indication</div>
+                  <div class="calendar-meta">
+                    <span class="calendar-tag regulatory">EMA</span>
+                    <span class="calendar-tag">J&J</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="calendar-event">
+                <div class="calendar-date">
+                  <span class="calendar-day">18</span>
+                  <span class="calendar-month-abbr">Feb</span>
+                </div>
+                <div class="calendar-details">
+                  <div class="calendar-title">BLU-945 Ph2 Update</div>
+                  <div class="calendar-subtitle">Updated efficacy data in C797S+ EGFR-mutated NSCLC</div>
+                  <div class="calendar-meta">
+                    <span class="calendar-tag data">Data</span>
+                    <span class="calendar-tag">Blueprint</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="calendar-month">March 2026</div>
+              
+              <div class="calendar-event">
+                <div class="calendar-date">
+                  <span class="calendar-day">12</span>
+                  <span class="calendar-month-abbr">Mar</span>
+                </div>
+                <div class="calendar-details">
+                  <div class="calendar-title">AACR Annual Meeting</div>
+                  <div class="calendar-subtitle">Multiple EGFR abstracts expected including CLN-081 and BBT-176</div>
+                  <div class="calendar-meta">
+                    <span class="calendar-tag conference">Conference</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="calendar-event">
+                <div class="calendar-date">
+                  <span class="calendar-day">28</span>
+                  <span class="calendar-month-abbr">Mar</span>
+                </div>
+                <div class="calendar-details">
+                  <div class="calendar-title">Furmonertinib NMPA Filing</div>
+                  <div class="calendar-subtitle">Expected NDA submission for 1L EGFR+ NSCLC in China</div>
+                  <div class="calendar-meta">
+                    <span class="calendar-tag regulatory">Filing</span>
+                    <span class="calendar-tag">Allist Pharma</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Chat Panel -->
+          <div class="chat-panel">
+            <div class="chat-head">
+              <div class="chat-label">Chat</div>
+              <div class="chat-actions">
+                <div class="chat-action-btn">+</div>
+                <div class="chat-action-btn">×</div>
+              </div>
+            </div>
+            <div class="chat-sub">← Synthesizes Stream · 24 Events</div>
+            
+            <div class="chat-msgs">
+              <div class="chat-msg user">What PDUFA dates are coming up in Q1?</div>
+              <div class="chat-msg assistant">In Q1 2026, there are 3 PDUFA dates: (1) Tagrisso + chemo on Jan 15, (2) Rybrevant subcutaneous on Feb 28, and (3) Lumakras combo on Mar 22. The Tagrisso decision is most significant given $5B+ revenue potential.</div>
+              <div class="chat-msg user">Any catalysts that could impact our launch?</div>
+              <div class="chat-msg assistant">Two key events to watch: Sunvozertinib Ph3 interim in January could validate the Ex20ins space, and the AACR abstracts in March may preview competitive data...</div>
+            </div>
+            
+            <div class="chat-input-box">Chat about this stream...</div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 7: Pre-Built Agents -->
+    <div class="slide agents-slide" data-slide="7">
+      <div class="agents-layout">
+        <div class="agents-left">
+          <p class="eyebrow">Ready to Deploy</p>
+          <h2>Pre-Built Agents for<br><em>Core Workflows</em></h2>
+          <p class="agents-subtitle">Starting points that most clients customize based on their key intelligence questions (KIQs).</p>
+        </div>
+        
+        <div class="agents-grid">
+          <div class="agent-card">
+            <div class="agent-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <rect x="3" y="3" width="7" height="7"/>
+                <rect x="14" y="3" width="7" height="7"/>
+                <rect x="3" y="14" width="7" height="7"/>
+                <rect x="14" y="14" width="7" height="7"/>
+              </svg>
+            </div>
+            <div class="agent-text">
+              <div class="agent-title">Landscape Monitoring Agent</div>
+              <div class="agent-desc">New entrants, data readouts, stage progressions, discontinuations</div>
+            </div>
+          </div>
+          <div class="agent-card">
+            <div class="agent-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="22" y1="12" x2="18" y2="12"/>
+                <line x1="6" y1="12" x2="2" y2="12"/>
+                <line x1="12" y1="6" x2="12" y2="2"/>
+                <line x1="12" y1="22" x2="12" y2="18"/>
+              </svg>
+            </div>
+            <div class="agent-text">
+              <div class="agent-title">Competitor Strategy Agent</div>
+              <div class="agent-desc">Earnings commentary, investor presentations, priority shifts</div>
+            </div>
+          </div>
+          <div class="agent-card">
+            <div class="agent-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </div>
+            <div class="agent-text">
+              <div class="agent-title">Catalyst Calendar Agent</div>
+              <div class="agent-desc">Regulatory submissions, data readouts, launch timelines</div>
+            </div>
+          </div>
+          <div class="agent-card">
+            <div class="agent-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+              </svg>
+            </div>
+            <div class="agent-text">
+              <div class="agent-title">Custom Agent</div>
+              <div class="agent-desc">Your data sources, methodology, and output format</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 7: CTA -->
+    <div class="slide cta-slide" data-slide="8">
+      <div class="cta-content">
+        <div class="cta-left">
+          <p class="eyebrow">Next Steps</p>
+          <h2>Let's Automate Your<br><em>Actual Workflow</em></h2>
+          <p class="cta-subtitle">See Ferma in action on your actual use case.</p>
+          <button class="cta-button-simple">Schedule Your Demo →</button>
+        </div>
+        <div class="cta-right">
+          <div class="cta-card">
+            <div class="cta-card-header">How it works</div>
+            <div class="cta-steps-list">
+              <div class="cta-step-item">
+                <div class="cta-step-num">1</div>
+                <div class="cta-step-content">
+                  <div class="cta-step-title">Pick a Workflow</div>
+                  <div class="cta-step-desc">Your most painful manual deliverable</div>
+                </div>
+              </div>
+              <div class="cta-step-item">
+                <div class="cta-step-num">2</div>
+                <div class="cta-step-content">
+                  <div class="cta-step-title">We Build It</div>
+                  <div class="cta-step-desc">Agent ready in 48 hours</div>
+                </div>
+              </div>
+              <div class="cta-step-item">
+                <div class="cta-step-num">3</div>
+                <div class="cta-step-content">
+                  <div class="cta-step-title">Free Pilot</div>
+                  <div class="cta-step-desc">1 month to compare results</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Navigation -->
+  <div class="nav-container">
+    <div class="nav-arrows">
+      <button class="nav-btn" id="prev">←</button>
+      <button class="nav-btn" id="next">→</button>
+    </div>
+    <div class="slide-indicator">
+      <span id="current">1</span> / 8
+    </div>
+  </div>
+
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 8;
+
+    function updateProgress() {
+      const progressValue = (currentSlide / totalSlides) * 100;
+      document.getElementById('progress').style.width = progressValue + '%';
+    }
+
+    function goToSlide(n) {
+      if (n < 1 || n > totalSlides) return;
+      
+      const currentEl = document.querySelector('.slide.active');
+      if (currentEl) currentEl.classList.remove('active');
+      
+      currentSlide = n;
+      
+      const nextEl = document.querySelector(`[data-slide="${n}"]`);
+      if (nextEl) nextEl.classList.add('active');
+      
+      document.getElementById('current').textContent = n;
+      updateProgress();
+    }
+
+    document.getElementById('prev').addEventListener('click', () => goToSlide(currentSlide - 1));
+    document.getElementById('next').addEventListener('click', () => goToSlide(currentSlide + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+        e.preventDefault();
+        goToSlide(currentSlide + 1);
+      }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        goToSlide(currentSlide - 1);
+      }
+    });
+
+    // Touch/swipe support
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchEndX = 0;
+    let touchEndY = 0;
+
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      touchEndY = e.changedTouches[0].screenY;
+      handleSwipe();
+    }, { passive: true });
+
+    function handleSwipe() {
+      const diffX = touchStartX - touchEndX;
+      const diffY = touchStartY - touchEndY;
+      const minSwipeDistance = 50;
+
+      // Determine if horizontal or vertical swipe is dominant
+      if (Math.abs(diffX) > Math.abs(diffY)) {
+        // Horizontal swipe
+        if (Math.abs(diffX) > minSwipeDistance) {
+          if (diffX > 0) {
+            goToSlide(currentSlide + 1); // Swipe left = next
+          } else {
+            goToSlide(currentSlide - 1); // Swipe right = prev
+          }
+        }
+      } else {
+        // Vertical swipe
+        if (Math.abs(diffY) > minSwipeDistance) {
+          if (diffY > 0) {
+            goToSlide(currentSlide + 1); // Swipe up = next
+          } else {
+            goToSlide(currentSlide - 1); // Swipe down = prev
+          }
+        }
+      }
+    }
+
+    updateProgress();
+  </script>
+</body>
+</html>
